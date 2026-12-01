@@ -298,6 +298,7 @@ function eventDates(value) {
   return single ? [dayKey(single[3], single[2], single[1])] : [];
 }
 function eventTiming(event, today) {
+  if (/^Đăng ngày\s/i.test(string(event.date))) return '';
   const [start, rangeEnd] = eventDates(event.date);
   const end = eventDates(event.end_date)[0] || rangeEnd || start;
   if (start && today < start) return 'Sắp diễn ra';

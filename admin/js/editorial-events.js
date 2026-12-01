@@ -23,6 +23,7 @@ function dates(event) {
 }
 
 function timing(event) {
+  if (/^Đăng ngày\s/i.test(event.date || '')) return 'Bài viết';
   const { start, end } = dates(event);
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
   if ((end || start) && (end || start) < today) return 'Đã diễn ra';
