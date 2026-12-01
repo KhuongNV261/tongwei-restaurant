@@ -477,8 +477,8 @@ function refreshDashboardStats() {
         ? `<span class="badge badge-success" style="font-size: 0.75rem;">🟢 Đang trực ca</span>`
         : `<span class="badge badge-indigo" style="font-size: 0.75rem;">🔵 Sẵn sàng</span>`;
       const branchBadge = u.branchId === 'CS-01'
-        ? `<span class="badge" style="background: rgba(30, 58, 138, 0.1); color: #1e3a8a; border: 1px solid rgba(30, 58, 138, 0.25); font-size: 0.75rem;">🏛️ Hoàn Kiếm</span>`
-        : `<span class="badge" style="background: rgba(194, 65, 12, 0.1); color: #c2410c; border: 1px solid rgba(194, 65, 12, 0.25); font-size: 0.75rem;">🏮 Nguyễn Thị Thập</span>`;
+        ? `<span class="badge" style="background: rgba(var(--brand-blue-rgb), 0.1); color: var(--brand-blue); border: 1px solid rgba(var(--brand-blue-rgb), 0.25); font-size: 0.75rem;">🏛️ Hoàn Kiếm</span>`
+        : `<span class="badge" style="background: rgba(var(--brand-red-rgb), 0.1); color: var(--brand-red-strong); border: 1px solid rgba(var(--brand-red-rgb), 0.25); font-size: 0.75rem;">🏮 Nguyễn Thị Thập</span>`;
 
       return `
         <tr>
@@ -505,7 +505,7 @@ function refreshDashboardStats() {
       const branchLabel = p.category === 'space_hk' ? '🏛️ Hoàn Kiếm' : (p.category === 'space_ntt' ? '🏮 Nguyễn Thị Thập' : '🖼️ Không gian');
       return `
         <div onclick="openPhotoModal(${p.id})" style="border: 1px solid var(--border-color); border-radius: var(--radius-md); overflow: hidden; background: #fff; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; display: flex; flex-direction: column;" onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='var(--shadow-sm)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none';">
-          <div style="position: relative; height: 90px; background: #f1f5f9;">
+          <div style="position: relative; height: 90px; background: var(--brand-blue-soft);">
             <img src="${imgSrc}" alt="${p.title}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.src='/assets/images/branding/tongwei_avatar.png'">
             <span style="position: absolute; bottom: 4px; left: 4px; font-size: 0.65rem; font-weight: 700; background: rgba(0,0,0,0.65); color: #fff; padding: 2px 5px; border-radius: 4px;">${branchLabel}</span>
           </div>
@@ -1322,7 +1322,7 @@ function renderAdminMedia() {
               <small style="color: var(--text-secondary); font-size: 0.78rem;">Tệp: ${item.src}</small>
             </td>
             <td>
-              <span class="badge badge-indigo" style="background: rgba(29, 61, 116, 0.08); color: var(--color-indigo); font-weight: 700;">
+              <span class="badge badge-indigo" style="background: rgba(var(--brand-blue-rgb), 0.08); color: var(--color-indigo); font-weight: 700;">
                 ${item.categoryName}
               </span>
             </td>
@@ -1611,7 +1611,7 @@ function populateMediaPicker(type = 'concept') {
     grid.innerHTML = dishImages.map(img => {
       const imgSrc = getAdminImgSrc(img);
       return `
-        <div class="media-item" onclick="selectPickerImage('${img}')" style="height: 120px; background: #faf7f2; display: flex; align-items: center; justify-content: center;">
+        <div class="media-item" onclick="selectPickerImage('${img}')" style="height: 120px; background: var(--brand-blue-soft); display: flex; align-items: center; justify-content: center;">
           <img src="${imgSrc}" alt="Dish" style="object-fit: contain; max-height: 90px;">
         </div>
       `;
@@ -1654,7 +1654,7 @@ function renderFranchiseView() {
           <div style="font-size: 1.6rem; font-weight: 800; color: var(--color-brand-red); margin-bottom: 0.5rem;">
             ${pkg.cost} <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">${pkg.costSub || '/ trọn gói'}</span>
           </div>
-          <div style="background: rgba(29, 61, 116, 0.04); border-radius: var(--radius-sm); padding: 0.75rem; margin-bottom: 1rem; font-size: 0.85rem; line-height: 1.6;">
+          <div style="background: rgba(var(--brand-blue-rgb), 0.04); border-radius: var(--radius-sm); padding: 0.75rem; margin-bottom: 1rem; font-size: 0.85rem; line-height: 1.6;">
             <div>📐 <b>Quy mô:</b> ${pkg.scale || 'Tiêu chuẩn'}</div>
             <div>⏱ <b>Hoàn vốn:</b> <b style="color: var(--color-indigo);">${pkg.payback || 'Dự kiến'}</b></div>
           </div>
@@ -1981,13 +1981,13 @@ window.getBranchDisplayName = getBranchDisplayName;
 function getBranchBadgeInfo(branchId) {
   switch (branchId) {
     case 'all':
-      return { icon: '👑', name: 'Tất Cả Cơ Sở (Toàn hệ thống)', short: 'Toàn hệ thống', badge: '👑 Toàn hệ thống', color: '#b45309', bg: 'rgba(217, 119, 6, 0.12)' };
+      return { icon: '👑', name: 'Tất Cả Cơ Sở (Toàn hệ thống)', short: 'Toàn hệ thống', badge: '👑 Toàn hệ thống', color: 'var(--brand-blue-dark)', bg: 'rgba(var(--brand-blue-rgb), 0.12)' };
     case 'CS-01':
-      return { icon: '🏛️', name: 'Cơ Sở 1: 68A Trần Hưng Đạo (Hoàn Kiếm)', short: 'Hoàn Kiếm', badge: '🏛️ Cơ Sở 1 - Hoàn Kiếm', color: '#1e3a8a', bg: 'rgba(30, 58, 138, 0.12)' };
+      return { icon: '🏛️', name: 'Cơ Sở 1: 68A Trần Hưng Đạo (Hoàn Kiếm)', short: 'Hoàn Kiếm', badge: '🏛️ Cơ Sở 1 - Hoàn Kiếm', color: 'var(--brand-blue)', bg: 'rgba(var(--brand-blue-rgb), 0.12)' };
     case 'CS-02':
-      return { icon: '🏮', name: 'Cơ Sở 2: 5N7A Nguyễn Thị Thập (Cầu Giấy)', short: 'Nguyễn Thị Thập', badge: '🏮 Cơ Sở 2 - Nguyễn Thị Thập', color: '#c2410c', bg: 'rgba(194, 65, 12, 0.12)' };
+      return { icon: '🏮', name: 'Cơ Sở 2: 5N7A Nguyễn Thị Thập (Cầu Giấy)', short: 'Nguyễn Thị Thập', badge: '🏮 Cơ Sở 2 - Nguyễn Thị Thập', color: 'var(--brand-red-strong)', bg: 'rgba(var(--brand-red-rgb), 0.12)' };
     default:
-      return { icon: '📍', name: getBranchDisplayName(branchId), short: branchId, badge: `📍 ${branchId}`, color: '#334155', bg: '#f1f5f9' };
+      return { icon: '📍', name: getBranchDisplayName(branchId), short: branchId, badge: `📍 ${branchId}`, color: 'var(--brand-muted)', bg: 'var(--brand-blue-soft)' };
   }
 }
 window.getBranchBadgeInfo = getBranchBadgeInfo;
@@ -1995,11 +1995,11 @@ window.getBranchBadgeInfo = getBranchBadgeInfo;
 function getBranchBadgeHtml(branchId) {
   switch (branchId) {
     case 'all':
-      return `<span class="badge" style="background: rgba(217, 119, 6, 0.12); color: #b45309; border: 1px solid rgba(217, 119, 6, 0.25); font-weight: 700;">👑 Toàn hệ thống</span>`;
+      return `<span class="badge" style="background: rgba(var(--brand-blue-rgb), 0.12); color: var(--brand-blue-dark); border: 1px solid rgba(var(--brand-blue-rgb), 0.25); font-weight: 700;">👑 Toàn hệ thống</span>`;
     case 'CS-01':
-      return `<span class="badge" style="background: rgba(30, 58, 138, 0.1); color: #1e3a8a; border: 1px solid rgba(30, 58, 138, 0.25); font-weight: 600;">🏛️ Hoàn Kiếm</span>`;
+      return `<span class="badge" style="background: rgba(var(--brand-blue-rgb), 0.1); color: var(--brand-blue); border: 1px solid rgba(var(--brand-blue-rgb), 0.25); font-weight: 600;">🏛️ Hoàn Kiếm</span>`;
     case 'CS-02':
-      return `<span class="badge" style="background: rgba(194, 65, 12, 0.1); color: #c2410c; border: 1px solid rgba(194, 65, 12, 0.25); font-weight: 600;">🏮 Nguyễn Thị Thập</span>`;
+      return `<span class="badge" style="background: rgba(var(--brand-red-rgb), 0.1); color: var(--brand-red-strong); border: 1px solid rgba(var(--brand-red-rgb), 0.25); font-weight: 600;">🏮 Nguyễn Thị Thập</span>`;
     default:
       return `<span class="badge badge-light">📍 ${branchId || 'Chưa phân công'}</span>`;
   }
@@ -2231,8 +2231,8 @@ function renderUsersTable() {
     const isMasterAdmin = u.username.toLowerCase() === 'admin';
     const roleClass = u.role === 'admin' ? 'role-admin' : (u.role === 'kitchen' ? 'role-kitchen' : (u.role === 'receptionist' ? 'role-receptionist' : 'role-cashier'));
     const statusHtml = u.status === 'active'
-      ? `<span class="badge" style="background: rgba(46, 125, 50, 0.12); color: #2e7d32;">✔ Hoạt động</span>`
-      : `<span class="badge" style="background: rgba(198, 40, 40, 0.12); color: #c62828;">🔒 Tạm khóa</span>`;
+      ? `<span class="badge" style="background: var(--brand-blue-soft); color: var(--brand-blue-dark);">✔ Hoạt động</span>`
+      : `<span class="badge" style="background: var(--brand-red-soft); color: var(--brand-red-strong);">🔒 Tạm khóa</span>`;
 
     const branchBadgeHtml = getBranchBadgeHtml(u.branchId);
 

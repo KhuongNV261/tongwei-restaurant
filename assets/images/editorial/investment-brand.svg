@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="915" height="610" viewBox="0 0 915 610">
+  <!-- Decorative illustration only; no investment data is represented. -->
+  <rect width="915" height="610" rx="16" fill="#edf2fa"/>
+  <g fill="none" stroke="#cbd7eb" stroke-width="2">
+    <path d="M80 130H835M80 245H835M80 360H835M80 475H835"/>
+  </g>
+  <g fill="#3260ab">
+    <rect x="125" y="350" width="110" height="125" rx="4"/>
+    <rect x="305" y="285" width="110" height="190" rx="4"/>
+    <rect x="485" y="220" width="110" height="255" rx="4"/>
+    <rect x="665" y="145" width="110" height="330" rx="4"/>
+  </g>
+  <path d="M180 300L360 235L540 170L720 95" fill="none" stroke="#eb1c2e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#eb1c2e" stroke="#fff" stroke-width="5">
+    <circle cx="180" cy="300" r="12"/><circle cx="360" cy="235" r="12"/>
+    <circle cx="540" cy="170" r="12"/><circle cx="720" cy="95" r="12"/>
+  </g>
+</svg>

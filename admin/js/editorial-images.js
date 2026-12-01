@@ -5,9 +5,9 @@ const images = (folder, entries) => entries.map(([file, label]) => ({ url: image
 const numbered = (count, entry) => Array.from({ length: count }, (_, i) => entry(i + 1));
 const artwork = {
   heroImage: ['hero.webp', 'Bàn tiệc Quảng Đông'], introImage: ['brand.webp', 'Biểu trưng Đồng Vị trên nền xanh'],
-  benefitsImage: ['benefits.webp', 'Điểm tâm sắc vàng'], metricsImage: ['investment.webp', 'Biểu đồ đầu tư'],
-  stepsImage: ['timeline.webp', 'Lộ trình hợp tác'], franchiseImage: ['partner.webp', 'Chân dung nhân viên phục vụ'],
-  closingImage: ['closing.webp', 'Lời cảm ơn']
+  benefitsImage: ['benefits.webp', 'Điểm tâm sắc vàng'], metricsImage: ['investment-brand.svg', 'Biểu đồ đầu tư'],
+  stepsImage: ['timeline-brand.svg', 'Lộ trình hợp tác'], franchiseImage: ['partner.webp', 'Chân dung nhân viên phục vụ'],
+  closingImage: ['../branding/tongwei_brand_logo.png', 'Lời cảm ơn']
 };
 export const artworkDefaults = Object.fromEntries(Object.entries(artwork).map(([key, [file]]) => [key, imageDir + 'editorial/' + file]));
 

@@ -1,0 +1,22 @@
+/* Sampled from assets/images/branding/tongwei_official_master.png.
+   Blue #3260AB · red #EB1C2E · white #FFFFFF.
+   Darker shades support readable small text and interactive states. */
+:root {
+  --brand-blue: #3260ab;
+  --brand-blue-dark: #24477e;
+  --brand-blue-soft: #edf2fa;
+  --brand-blue-tint: #f6f8fc;
+  --brand-blue-rgb: 50, 96, 171;
+  --brand-red: #eb1c2e;
+  --brand-red-strong: #c81727;
+  --brand-red-dark: #a91321;
+  --brand-red-soft: #fff0f2;
+  --brand-red-rgb: 235, 28, 46;
+  --brand-white: #fff;
+  --brand-ink: #1c2e4a;
+  --brand-muted: #52627a;
+  --brand-border: #cbd7eb;
+  --brand-input-border: #8a9ebc;
+}
+
+::selection { color: var(--brand-white); background: var(--brand-blue); }

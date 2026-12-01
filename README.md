@@ -2,6 +2,10 @@
 
 Thanh điều hướng mở riêng từng tab Giới thiệu, Nhượng quyền, Tin tức, Menu và Liên hệ. Mỗi tab có liên kết trực tiếp, ví dụ `/#nhuong-quyen`. Khách có thể xem ảnh cơ sở, phóng to từng trang trong thực đơn 14 trang và gửi yêu cầu tư vấn. Chuyển tab vẫn giữ trang thực đơn đang xem và lời nhắn đang soạn.
 
+## Màu thương hiệu
+
+Website, trang biên tập và cổng vận hành dùng chung biến màu trong `css/brand.css`, lấy trực tiếp từ `assets/images/branding/tongwei_official_master.png`: xanh `#3260AB`, đỏ `#EB1C2E`, trắng `#FFFFFF`. Sắc đỏ đậm dùng cho chữ nhỏ và nút để đảm bảo độ tương phản. Các hình minh họa đầu tư và lộ trình là trang trí, không biểu diễn số liệu. Ảnh thực đơn và ảnh chụp nhà hàng giữ màu gốc.
+
 ## Quản trị
 
 Vào `/admin/` và dùng mã quản trị để mở một trong ba chuyên mục.

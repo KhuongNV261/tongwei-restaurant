@@ -16,6 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <base href="/admin/">
+  <link rel="stylesheet" href="/css/brand.css">
   <link rel="stylesheet" href="/admin/css/admin.css">
   <link rel="stylesheet" href="/admin/css/editorial.css">
   <link rel="icon" href="/assets/images/branding/tongwei_avatar.png">
@@ -32,21 +33,21 @@
       </div>
       <div class="login-body">
         <div class="login-hint-box" style="display: block; padding: 0.85rem 1rem;">
-          <div style="font-size: 0.8rem; font-weight: 700; color: #7a5611; margin-bottom: 0.55rem; display: flex; align-items: center; justify-content: space-between;">
+          <div style="font-size: 0.8rem; font-weight: 700; color: var(--brand-blue-dark); margin-bottom: 0.55rem; display: flex; align-items: center; justify-content: space-between;">
             <span>⚡ TÀI KHOẢN MẪU & ĐIỀN NHANH:</span>
-            <span style="font-size: 0.72rem; font-weight: 600; color: #9a6d17;">Mật khẩu: <b>123456</b></span>
+            <span style="font-size: 0.72rem; font-weight: 600; color: var(--brand-muted);">Mật khẩu: <b>123456</b></span>
           </div>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem;">
             <button type="button" class="quick-fill-btn" onclick="quickFillLogin('admin', '123456', 'all')" title="⚡ Quản trị viên: admin / 123456 (Vào được TẤT CẢ cơ sở)" style="text-align: left; padding: 0.45rem 0.6rem;">
               👑 <b>Quản trị viên</b> (Toàn cơ sở)
             </button>
-            <button type="button" class="quick-fill-btn" onclick="quickFillLogin('bep_truong', '123456', 'all')" title="⚡ Bếp trưởng: bep_truong / 123456" style="text-align: left; padding: 0.45rem 0.6rem; background: #4338ca;">
+            <button type="button" class="quick-fill-btn" onclick="quickFillLogin('bep_truong', '123456', 'all')" title="⚡ Bếp trưởng: bep_truong / 123456" style="text-align: left; padding: 0.45rem 0.6rem; background: var(--brand-blue);">
               👨‍🍳 <b>Bếp trưởng</b> (Thực đơn)
             </button>
-            <button type="button" class="quick-fill-btn" onclick="quickFillLogin('letan_hk1', '123456', 'CS-01')" title="⚡ Lễ tân CS1 (Hoàn Kiếm): letan_hk1 / 123456" style="text-align: left; padding: 0.45rem 0.6rem; background: #1e3a8a;">
+            <button type="button" class="quick-fill-btn" onclick="quickFillLogin('letan_hk1', '123456', 'CS-01')" title="⚡ Lễ tân CS1 (Hoàn Kiếm): letan_hk1 / 123456" style="text-align: left; padding: 0.45rem 0.6rem; background: var(--brand-blue);">
               🏛️ <b>Lễ tân CS1</b> (Hoàn Kiếm)
             </button>
-            <button type="button" class="quick-fill-btn" onclick="quickFillLogin('letan_ntt1', '123456', 'CS-02')" title="⚡ Lễ tân CS2 (Nguyễn Thị Thập): letan_ntt1 / 123456" style="text-align: left; padding: 0.45rem 0.6rem; background: #c2410c;">
+            <button type="button" class="quick-fill-btn" onclick="quickFillLogin('letan_ntt1', '123456', 'CS-02')" title="⚡ Lễ tân CS2 (Nguyễn Thị Thập): letan_ntt1 / 123456" style="text-align: left; padding: 0.45rem 0.6rem; background: var(--brand-red-strong);">
               🏮 <b>Lễ tân CS2</b> (Ng.Thị Thập)
             </button>
           </div>
@@ -188,15 +189,15 @@
 
       <div class="header-actions" style="display: flex; align-items: center; gap: 0.75rem;">
         <!-- Header Active Working Branch Pill & Quick Switcher -->
-        <div class="header-branch-pill" id="headerBranchWidget" style="display: flex; align-items: center; gap: 0.5rem; background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 9999px; padding: 0.35rem 0.85rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+        <div class="header-branch-pill" id="headerBranchWidget" style="display: flex; align-items: center; gap: 0.5rem; background: #ffffff; border: 1.5px solid var(--brand-border); border-radius: 9999px; padding: 0.35rem 0.85rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
           <span id="headerBranchIcon" style="font-size: 1.1rem;">👑</span>
           <div style="display: flex; flex-direction: column; text-align: left; line-height: 1.15;">
-            <span style="font-size: 0.65rem; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px;">Cơ sở làm việc</span>
+            <span style="font-size: 0.65rem; font-weight: 700; color: var(--brand-muted); text-transform: uppercase; letter-spacing: 0.5px;">Cơ sở làm việc</span>
             <span id="headerBranchText" style="font-size: 0.85rem; font-weight: 700; color: var(--color-indigo-dark);">Tất cả cơ sở</span>
           </div>
           <!-- Fast Switcher Dropdown for Admin -->
           <div id="headerBranchSwitcherWrap" style="display: none; margin-left: 0.35rem;">
-            <select id="headerBranchSelect" onchange="handleHeaderBranchSwitch(this.value)" title="Chuyển đổi nhanh cơ sở làm việc" style="padding: 0.25rem 0.55rem; font-size: 0.8rem; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: var(--color-indigo-dark); cursor: pointer;">
+            <select id="headerBranchSelect" onchange="handleHeaderBranchSwitch(this.value)" title="Chuyển đổi nhanh cơ sở làm việc" style="padding: 0.25rem 0.55rem; font-size: 0.8rem; font-weight: 700; border: 1px solid var(--brand-border); border-radius: 6px; background: var(--brand-blue-tint); color: var(--color-indigo-dark); cursor: pointer;">
               <option value="all">👑 Tất Cả Cơ Sở (Toàn hệ thống)</option>
               <option value="CS-01">🏛️ CS1: 68A Trần Hưng Đạo (Hoàn Kiếm)</option>
               <option value="CS-02">🏮 CS2: 5N7A Nguyễn Thị Thập (Cầu Giấy)</option>
@@ -241,23 +242,23 @@
               <span>Hệ Thống Cơ Sở (2 Chi Nhánh)</span>
               <div class="stat-number" id="kpiBranchesCount" style="color: var(--color-indigo);">2</div>
             </div>
-            <div class="stat-icon-wrap" style="color: var(--color-indigo); background: #e0e7ff;">🏛️</div>
+            <div class="stat-icon-wrap" style="color: var(--color-indigo); background: var(--brand-blue-soft);">🏛️</div>
           </div>
 
           <div class="stat-card" onclick="switchTab('media')" style="cursor: pointer;" title="Xem thư viện không gian">
             <div class="stat-info">
               <span>Thư Viện Không Gian (Ảnh Thực Tế)</span>
-              <div class="stat-number" id="kpiPhotosCount" style="color: var(--color-gold);">24</div>
+              <div class="stat-number" id="kpiPhotosCount" style="color: var(--brand-blue);">24</div>
             </div>
-            <div class="stat-icon-wrap" style="color: var(--color-gold); background: #fef3c7;">🖼️</div>
+            <div class="stat-icon-wrap" style="color: var(--brand-blue); background: var(--brand-blue-soft);">🖼️</div>
           </div>
 
           <div class="stat-card" onclick="switchTab('users')" style="cursor: pointer;" title="Xem phân công lễ tân trực">
             <div class="stat-info">
               <span>Lễ Tân Phân Công Trực</span>
-              <div class="stat-number" id="kpiReceptionCount" style="color: #0f766e;">4</div>
+              <div class="stat-number" id="kpiReceptionCount" style="color: var(--brand-blue);">4</div>
             </div>
-            <div class="stat-icon-wrap" style="color: #0f766e; background: #ccfbf1;">👥</div>
+            <div class="stat-icon-wrap" style="color: var(--brand-blue); background: var(--brand-blue-soft);">👥</div>
           </div>
         </div>
 
@@ -394,7 +395,7 @@
               <span>Tích chọn để quyết định món ăn nào <b>được phép hiển thị trên trang chủ</b> của khách hàng:</span>
             </div>
             <div style="display: flex; gap: 0.5rem;">
-              <button class="btn btn-outline btn-sm" onclick="setAllDishesHomeVisibility(true)" style="background: #ffffff; color: var(--status-success); border-color: #86efac; font-weight: 700;">
+              <button class="btn btn-outline btn-sm" onclick="setAllDishesHomeVisibility(true)" style="background: #ffffff; color: var(--status-success); border-color: var(--brand-border); font-weight: 700;">
                 ☑ Bật tất cả lên trang chủ
               </button>
               <button class="btn btn-outline btn-sm" onclick="setAllDishesHomeVisibility(false)" style="background: #ffffff; color: var(--text-secondary); font-weight: 700;">
@@ -742,7 +743,7 @@
               <form id="changePasswordForm" onsubmit="handleChangePasswordSubmit(event)">
                 <div class="form-group" style="margin-bottom: 1.25rem;">
                   <label class="form-label">Tài khoản đang đăng nhập</label>
-                  <input type="text" class="form-control" id="securityCurrentUsername" readonly style="background: #f1f5f9; font-weight: 700; color: var(--color-indigo);">
+                  <input type="text" class="form-control" id="securityCurrentUsername" readonly style="background: var(--brand-blue-soft); font-weight: 700; color: var(--color-indigo);">
                 </div>
 
                 <div class="form-group" style="margin-bottom: 1.25rem;">

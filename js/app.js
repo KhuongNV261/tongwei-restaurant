@@ -189,6 +189,13 @@ const labels = [...document.querySelectorAll('[data-site-label]')].map(node => (
   node, fallback: node.textContent
 }));
 const artwork = document.querySelectorAll('img[data-site-image]');
+// Refresh bundled decorations saved by older CMS versions; preserve custom images.
+const legacyArtwork = {
+  '/assets/images/editorial/benefits.webp': '/assets/images/branding/tongwei_badge_transparent.png',
+  '/assets/images/editorial/investment.webp': '/assets/images/editorial/investment-brand.svg',
+  '/assets/images/editorial/timeline.webp': '/assets/images/editorial/timeline-brand.svg',
+  '/assets/images/editorial/closing.webp': '/assets/images/branding/tongwei_brand_logo.png'
+};
 
 function setArtworkVisible(image, visible) {
   image.hidden = !visible;
@@ -211,7 +218,8 @@ function renderSite(site) {
     node.textContent = string(site[node.dataset.siteLabel]) || fallback;
   }
   for (const image of artwork) {
-    const url = safeUrl(site[image.dataset.siteImage]);
+    const source = site[image.dataset.siteImage];
+    const url = safeUrl(legacyArtwork[source] || source);
     if (!url) image.removeAttribute('src');
     else if (image.src !== url) image.src = url;
     setArtworkVisible(image, Boolean(url) && !(image.complete && !image.naturalWidth));
