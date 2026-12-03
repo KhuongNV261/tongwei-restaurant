@@ -151,7 +151,7 @@ function showVenue(index) {
   venueIndex = (index + venuePhotos.length) % venuePhotos.length;
   const place = venuePhotos[venueIndex];
   byId('venue-photo').src = place.image;
-  byId('venue-photo').alt = 'Không gian Tong Wei tại ' + place.name;
+  byId('venue-photo').alt = 'Ảnh Tong Wei · ' + place.name;
   byId('venue-caption').textContent = place.name;
   if (venuePhotos.length > 1) {
     byId('venue-caption').append(element('span', ' · ' + (venueIndex + 1) + '/' + venuePhotos.length));

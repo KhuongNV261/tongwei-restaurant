@@ -22,6 +22,10 @@
   "heroImage": "/assets/images/editorial/hero.webp",
   "spaces": [
     {
+      "name": "165 Tô Hiệu, P. Nghĩa Đô, Hà Nội · Minh họa mặt tiền từ fanpage",
+      "image": "/assets/images/branches/to_hieu_opening_illustration.jpg"
+    },
+    {
       "name": "5N7A Nguyễn Thị Thập, P. Nhân Chính, Hà Nội",
       "image": "/assets/images/branches/nguyen_thi_thap_fb_4.jpg"
     },

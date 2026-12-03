@@ -107,7 +107,7 @@ main:focus-visible > section:not([hidden]) :is(#intro-title, #franchise-title, #
 .venues { align-self: start; border-top: 1px solid var(--ink); padding-top: .75rem; }
 .venues:not(:has(.locations li, #venue:not([hidden]) img[src])) { display: none; }
 .intro-body:not(:has(.venues .locations li, #venue:not([hidden]) img[src])) { grid-template-columns: 1fr; }
-.venue > img { width: 100%; height: auto; aspect-ratio: 1.47; object-fit: cover; }
+.venue > img { width: 100%; height: auto; max-height: 32rem; object-fit: contain; background: var(--brand-blue-tint); }
 .venue figcaption { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding-block: .3rem; color: var(--muted); font-size: .79rem; line-height: 1.4; }
 #venue-caption span { white-space: nowrap; }
 .pager, .menu-pager { display: inline-flex; flex: none; align-items: center; }
