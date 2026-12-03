@@ -170,13 +170,76 @@ function renderIntro(site) {
   byId('intro-title').textContent = string(site.introTitle);
   byId('story').replaceChildren(...string(site.introText).split(/\n+/).filter(Boolean).map(line => element('p', line)));
   const spaces = list(site.spaces).map(place => ({ name: string(place?.name), image: safeUrl(place?.image) }));
-  const names = [...new Set(spaces.map(place => place.name).filter(Boolean))];
+  const venues = list(site.venues).filter(place => string(place?.name) && string(place?.address));
+  const names = venues.length ? venues.map(place => string(place.address)) : [...new Set(spaces.map(place => place.name).filter(Boolean))];
   const locations = byId('locations');
   locations.replaceChildren(...names.map(name => element('li', name)));
   locations.closest('.venues').hidden = !names.length;
   const currentPhoto = venuePhotos[venueIndex]?.image;
   venuePhotos = spaces.filter(place => place.image && place.name);
   showVenue(Math.max(0, venuePhotos.findIndex(place => place.image === currentPhoto)));
+  renderVenues(venues);
+}
+
+function renderVenues(venues) {
+  const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
+  byId('branch-directory').hidden = !venues.length;
+  byId('branch-cards').replaceChildren(...venues.map(place => {
+    const card = element('article');
+    card.className = 'branch-card';
+    const image = safeUrl(place.image);
+    if (image) {
+      const figure = element('figure');
+      const photo = element('img');
+      photo.src = image;
+      photo.alt = string(place.caption) || string(place.name);
+      photo.loading = 'lazy';
+      photo.addEventListener('error', () => figure.remove());
+      figure.append(photo);
+      if (string(place.caption)) figure.append(element('figcaption', place.caption));
+      card.append(figure);
+    }
+    const copy = element('div');
+    copy.className = 'branch-copy';
+    if (/^\d{4}-\d{2}-\d{2}$/.test(string(place.openingDate))) {
+      const label = element('p', (today < place.openingDate ? 'Sắp khai trương · ' : 'Đã khai trương · ') + readableDate(place.openingDate));
+      label.className = 'branch-opening';
+      copy.append(label);
+    }
+    copy.append(element('h3', place.name), element('p', place.address));
+    const actions = element('div');
+    actions.className = 'branch-actions';
+    const phone = string(place.phone), number = phone.replace(/[\s().-]/g, '');
+    if (/^\+?\d{7,15}$/.test(number)) {
+      const call = element('a', phone);
+      call.href = 'tel:' + number;
+      call.setAttribute('aria-label', 'Gọi ' + place.name + ': ' + phone);
+      actions.append(call);
+    }
+    const directions = element('a', 'Chỉ đường ↗');
+    directions.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Tong Wei ' + place.address);
+    directions.target = '_blank';
+    directions.rel = 'noopener noreferrer';
+    directions.setAttribute('aria-label', 'Chỉ đường tới ' + place.name);
+    actions.append(directions);
+    copy.append(actions);
+    card.append(copy);
+    return card;
+  }));
+  byId('contact-branches').hidden = !venues.length;
+  byId('contact-branch-list').replaceChildren(...venues.map(place => {
+    const item = element('article');
+    item.append(element('h4', place.name), element('p', place.address));
+    const opening = string(place.openingDate);
+    if (opening) item.append(element('p', 'Khai trương ' + readableDate(opening)));
+    const link = element('a', 'Chỉ đường ↗');
+    link.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Tong Wei ' + place.address);
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.setAttribute('aria-label', 'Chỉ đường tới ' + place.name);
+    item.append(link);
+    return item;
+  }));
 }
 
 function renderList(id, items) {

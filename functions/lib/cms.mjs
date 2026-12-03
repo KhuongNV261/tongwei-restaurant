@@ -109,6 +109,7 @@ const siteFields = {
   heroImage: safeUrl, benefitsImage: safeUrl, metricsImage: safeUrl, stepsImage: safeUrl, closingImage: safeUrl,
   introTitle: text, introText: text, introImage: safeUrl,
   spaces: arrayOf(item => fields(item, { name: text, image: safeUrl }, true)),
+  venues: arrayOf(item => fields(item, { name: text, address: text, phone: text, image: safeUrl, openingDate: text, caption: text }, true)),
   franchiseIntro: text, franchiseImage: safeUrl, benefits: arrayOf(text),
   metrics: arrayOf(item => fields(item, { label: text, value: text }, true)),
   steps: arrayOf(item => fields(item, { title: text, text }, true)),

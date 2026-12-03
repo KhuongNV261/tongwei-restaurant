@@ -19,6 +19,7 @@ const site = {
   stepsImage: '/assets/timeline.webp', closingImage: '/assets/closing.webp', franchiseImage: '/assets/partner.webp',
   introTitle: 'Giới thiệu', introText: 'A & B', introImage: '/assets/intro.webp',
   spaces: [{ name: 'Hà Nội', image: 'assets/space.webp' }], franchiseIntro: 'Partner',
+  venues: [{ name: 'Tô Hiệu', address: '165 Tô Hiệu, Hà Nội', phone: '039 736 0228', image: '/assets/branch.jpg', openingDate: '2026-12-05', caption: 'Ảnh minh họa mặt tiền' }],
   benefits: ['One'], metrics: [{ label: 'Seats', value: '80+' }], steps: [{ title: 'Visit', text: 'Meet' }],
   commitments: ['Service'], phone: '+84 90 123 4567', menuUrl: 'https://example.org/menu',
   menuPages: ['assets/menu 1.jpg'], contactIntro: 'Get in touch', contactImage: '/assets/venue.jpg'
@@ -107,7 +108,9 @@ async function contract(call) {
   for (const body of [
     { introImage: 'javascript:alert(1)' }, { menuUrl: '//bad.example/file' }, { menuPages: ['data:text/html,bad'] },
     { heroImage: 'data:image/png;base64,AA==' }, { spaces: [{ name: 'Ảnh', image: 'data:image/png;base64,AA==' }] },
-    { spaces: [{ name: 'Missing image' }] }, { unknown: true }, { benefits: [4] }
+    { spaces: [{ name: 'Missing image' }] }, { unknown: true }, { benefits: [4] },
+    { venues: [{ ...site.venues[0], image: 'javascript:alert(1)' }] },
+    { venues: [{ name: 'Missing address and contact fields' }] }
   ]) await call('/api/site', { method: 'PUT', body, auth: true, status: 400 });
   await call('/api/site', { method: 'PUT', body: { introText: 'x'.repeat(300000) }, auth: true, status: 413 });
   assert.deepEqual(await call('/api/site'), site);

@@ -22,15 +22,15 @@
   "heroImage": "/assets/images/editorial/hero.webp",
   "spaces": [
     {
-      "name": "5N7A Nguyễn Thị Thập, Cầu Giấy",
+      "name": "5N7A Nguyễn Thị Thập, P. Nhân Chính, Hà Nội",
       "image": "/assets/images/branches/nguyen_thi_thap_fb_4.jpg"
     },
     {
-      "name": "5N7A Nguyễn Thị Thập, Cầu Giấy",
+      "name": "5N7A Nguyễn Thị Thập, P. Nhân Chính, Hà Nội",
       "image": "/assets/images/branches/nguyen_thi_thap_fb_1.jpg"
     },
     {
-      "name": "68A Trần Hưng Đạo, Hoàn Kiếm",
+      "name": "68A Trần Hưng Đạo, P. Cửa Nam, Hà Nội",
       "image": "/assets/images/branches/hoan_kiem_fb_1.jpg"
     }
   ],
@@ -125,7 +125,7 @@
     "Cung ứng hàng hóa, nguyên liệu trong 5 năm. Giá và biên độ điều chỉnh từng năm áp dụng theo hợp đồng.",
     "Tong Wei cam kết thời gian hoàn vốn trong vòng 18 tháng theo các điều kiện của hợp đồng nhượng quyền."
   ],
-  "phone": "087 9743888",
+  "phone": "039 736 0228",
   "menuUrl": "https://drive.google.com/file/d/1hZfj778CwFcFdWgarmmijPM4v5Cl2fzS/view",
   "menuPages": [
     "/assets/images/menu/menu_page_01.jpg",
@@ -144,5 +144,31 @@
     "/assets/images/menu/menu_page_14.jpg"
   ],
   "contactIntro": "Để lại lời nhắn để Tong Wei liên hệ tư vấn.",
-  "contactImage": "/assets/images/branches/nguyen_thi_thap_fb_4.jpg"
+  "contactImage": "/assets/images/branches/nguyen_thi_thap_fb_4.jpg",
+  "venues": [
+    {
+      "name": "Tong Wei Tô Hiệu",
+      "address": "165 Tô Hiệu, P. Nghĩa Đô, Hà Nội",
+      "phone": "039 736 0228",
+      "image": "/assets/images/branches/to_hieu_opening_illustration.jpg",
+      "openingDate": "2026-12-05",
+      "caption": "Minh họa mặt tiền do Tong Wei công bố trên fanpage."
+    },
+    {
+      "name": "Tong Wei Trần Hưng Đạo",
+      "address": "68A Trần Hưng Đạo, P. Cửa Nam, Hà Nội",
+      "phone": "039 736 0228",
+      "image": "/assets/images/branches/hoan_kiem_fb_1.jpg",
+      "openingDate": "",
+      "caption": ""
+    },
+    {
+      "name": "Tong Wei Nguyễn Thị Thập",
+      "address": "5N7A Nguyễn Thị Thập, P. Nhân Chính, Hà Nội",
+      "phone": "039 736 0228",
+      "image": "/assets/images/branches/nguyen_thi_thap_fb_4.jpg",
+      "openingDate": "",
+      "caption": ""
+    }
+  ]
 }

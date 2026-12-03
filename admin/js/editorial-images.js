@@ -14,6 +14,10 @@ export const artworkDefaults = Object.fromEntries(Object.entries(artwork).map(([
 export const catalog = {
   'Bộ ảnh biên tập': images('editorial', Object.values(artwork)),
   'Không gian nhà hàng': [
+    ...images('branches', [
+      ['to_hieu_opening_illustration.jpg', 'Tô Hiệu · minh họa mặt tiền, khai trương 05/12/2026'],
+      ['to_hieu_opening_drinks.jpg', 'Tô Hiệu · quà tặng đồ uống khai trương']
+    ]),
     ...images('home', numbered(4, n => ['home_gallery_' + n + '.jpg', 'Không gian nhà hàng ' + n])),
     ...images('branches', numbered(5, n => ['nguyen_thi_thap_fb_' + n + '.jpg', 'Nguyễn Thị Thập · ảnh ' + n])),
     ...images('branches', [

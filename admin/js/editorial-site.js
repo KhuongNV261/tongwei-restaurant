@@ -13,6 +13,7 @@ const groups = [
     ['venuesTitle', 'Tiêu đề danh sách cơ sở'],
     ['heroImage', 'Ảnh bìa bàn tiệc', 'image'],
     ['introImage', 'Biểu trưng ở phần giới thiệu', 'image'],
+    ['venues', 'Thông tin các chi nhánh', [['name', 'Tên chi nhánh'], ['address', 'Địa chỉ'], ['phone', 'Hotline', 'tel'], ['image', 'Ảnh chi nhánh', 'image'], ['openingDate', 'Ngày khai trương', 'date'], ['caption', 'Chú thích ảnh hoặc thông tin thêm', 'long']]],
     ['spaces', 'Không gian các cơ sở', [['name', 'Tên cơ sở hoặc chú thích ảnh'], ['image', 'Ảnh cơ sở', 'image']]]
   ]],
   ['Nhượng quyền', [
@@ -61,6 +62,7 @@ function editorField(label, name, value, type, required, library) {
 
 function listEditor(name, title, columns, values, changed, library) {
   const section = node('section', 'cms-list');
+  section.dataset.list = name;
   const items = node('div', 'cms-items');
   const empty = node('p', 'cms-muted', 'Chưa có mục nào.');
   const add = button('Thêm mục', () => {
@@ -85,7 +87,7 @@ function listEditor(name, title, columns, values, changed, library) {
   function appendRow(entry) {
     const row = node('div', 'cms-row');
     for (const [key, label, type] of columns) {
-      const required = name !== 'spaces' || key !== 'image';
+      const required = name === 'venues' ? ['name', 'address'].includes(key) : name !== 'spaces' || key !== 'image';
       const { wrap } = editorField(label, key || name, key ? entry[key] : entry, type, required, library);
       row.append(wrap);
     }
@@ -98,7 +100,7 @@ function listEditor(name, title, columns, values, changed, library) {
     }, 'cms-remove');
     remove.setAttribute('aria-label', 'Bỏ mục trong ' + title);
     const actions = node('div', 'cms-row-actions');
-    if (['menuPages', 'steps', 'spaces'].includes(name)) {
+    if (['menuPages', 'steps', 'spaces', 'venues'].includes(name)) {
       for (const [direction, text] of [['up', '↑'], ['down', '↓']]) {
         const move = button(text, () => {
           const up = direction === 'up';
@@ -136,7 +138,7 @@ export function siteEditor(defaults, saved, save, changed, library, openNews) {
   const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
   if (!object(defaults) || !object(saved)) throw new Error('Dữ liệu cấu hình website không hợp lệ.');
   const data = { navIntro: 'Giới thiệu', navFranchise: 'Nhượng quyền', navNews: 'Tin tức', navMenu: 'Thực đơn',
-    navContact: 'Liên hệ', ...artworkDefaults, ...defaults, ...saved };
+    navContact: 'Liên hệ', venues: [], ...artworkDefaults, ...defaults, ...saved };
   const form = node('form', 'cms-site');
   const readers = {};
   const chooser = node('label', 'cms-field cms-chooser', 'Tab cần sửa');
